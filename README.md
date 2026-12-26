@@ -172,6 +172,4 @@ To use newly trained models in the Flask application, replace the corresponding 
 
 **Mustapha Dafa**
 
-Data Science Engineer | Machine Learning & Deep Learning
 
-[GitHub](https://github.com/YOUR_USERNAME)
