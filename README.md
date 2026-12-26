@@ -1,75 +1,177 @@
-# Project: Cell Classification (CNN Ensemble)
 
-Description
------------
-This repository contains a notebook for training CNN models (DenseNet, Inception, Xception) for Cervical Cancer detection and classification, saved pre-trained models, and a Flask web interface for making predictions via a REST API.
+# Cervical Cell Classification using CNN Ensemble
 
-Project Structure
-----------------
-- [notebook.ipynb](notebook.ipynb) — Main notebook (data preparation, model definitions for `DenseNet`, `Inception`, `Xception`, ensemble functions).
-  - Main functions: [`createFrame`](notebook.ipynb), [`DenseNet`](notebook.ipynb), [`Inception`](notebook.ipynb), [`Xception`](notebook.ipynb), [`doFusion`](notebook.ipynb), [`generateRank1`](notebook.ipynb), [`generateRank2`](notebook.ipynb).
-- [data](data) — Class folders containing images (subfolders `CROPPED/`).
-- [saved_models/densenet_model.h5](saved_models/densenet_model.h5) — Saved DenseNet model.
-- [saved_models/inception_model.h5](saved_models/inception_model.h5) — Saved Inception model.
-- [saved_models/xception_model.h5](saved_models/xception_model.h5) — Saved Xception model.
-- [web interface/app.py](web interface/app.py) — Flask application exposing the `/predict` endpoint.
-  - Utility functions: [`read_image`](web interface/app.py), [`predict`](web interface/app.py).
-- [web interface/templates/index.html](web interface/templates/index.html) — Upload web page.
+A deep learning project for **cervical cell image classification** using three pre-trained Convolutional Neural Networks (CNNs): DenseNet169, InceptionV3, and Xception. The project combines their predictions through a **Fuzzy Rank-Based Ensemble** approach and provides a Flask web application for image classification.
 
-Prerequisites
-------------
-- Python 3.8+
-- Packages (examples):
-  - tensorflow
-  - flask
-  - pillow
-  - numpy
-  - scikit-learn
-  - pandas
+## Technologies & Tools
 
-Installation (example)
----------------------
-1. Create and activate virtualenv:
-   - python -m venv venv
-   - on Windows: venv\Scripts\activate
-2. Install dependencies:
-   - pip install tensorflow flask pillow numpy scikit-learn pandas
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Deep%20Learning-FF6F00?logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-Deep%20Learning-D00000?logo=keras&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?logo=flask&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-Scientific%20Computing-013243?logo=numpy&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
-Usage
------
-1. Launch web interface (paths contain spaces, use quotes if needed):
-   - python "web interface/app.py"
-   - The application loads models from:
-     - [saved_models/densenet_model.h5](saved_models/densenet_model.h5)
-     - [saved_models/inception_model.h5](saved_models/inception_model.h5)
-     - [saved_models/xception_model.h5](saved_models/xception_model.h5)
+## Project Overview
 
-2. Prediction endpoint:
-   - POST /predict
-   - Form-data field: `file` (image file)
-   - Image is processed by [`read_image`](web interface/app.py) function and predicted by all 3 models then merged via ensemble function (implemented in notebook).
-   - Curl example:
-     - curl -X POST -F "file=@/path/to/image.jpg" http://127.0.0.1:5000/predict
+The project aims to classify cervical cell images from the **SIPaKMeD dataset** using a combination of three CNN architectures.
 
-Retraining and Experiments
--------------------------
-- Open [notebook.ipynb](notebook.ipynb) to:
-  - Prepare data with [`createFrame`](notebook.ipynb).
-  - Train or retrain: [`DenseNet`](notebook.ipynb), [`Inception`](notebook.ipynb), [`Xception`](notebook.ipynb).
-  - Generate ensemble and evaluate: [`doFusion`](notebook.ipynb), [`generateRank1`](notebook.ipynb), [`generateRank2`](notebook.ipynb).
-- Save trained models in `saved_models/` for Flask API to load them.
+Instead of relying on a single model, the proposed approach combines the predictions of:
 
-Notes
------
-- Classes are determined from folders under [data](data). The `IMG_DIM` variable (128x128) is used for input size.
-- The `/predict` endpoint expects pre-processed images according to [`read_image`](web interface/app.py).
+- **DenseNet169** – A densely connected convolutional neural network.
+- **InceptionV3** – A CNN architecture based on parallel convolutional operations.
+- **Xception** – A CNN architecture using depthwise separable convolutions.
 
-Important Files (links)
-----------------------
-- [notebook.ipynb](notebook.ipynb)
-- [data](data)
-- [saved_models/densenet_model.h5](saved_models/densenet_model.h5)
-- [saved_models/inception_model.h5](saved_models/inception_model.h5)
-- [saved_models/xception_model.h5](saved_models/xception_model.h5)
-- [web interface/app.py](web interface/app.py)
-- [web interface/templates/index.html](web interface/templates/index.html)
+Their individual predictions are combined using a **Fuzzy Rank-Based Ensemble** method, designed to leverage the complementary classification capabilities of the three models.
+
+The repository also includes a Flask web application that allows users to upload an image and obtain a classification result through a REST API.
+
+## Project Structure
+
+```text
+├── notebook.ipynb
+│   └── Main notebook for data preparation, model training,
+│       prediction, ensemble implementation, and evaluation.
+│
+├── data/
+│   └── Class folders containing cervical cell images.
+│       └── CROPPED/
+│
+├── saved_models/
+│   ├── densenet169_best.keras
+│   ├── inceptionv3_best.keras
+│   └── xception_best.keras
+│
+└── web interface/
+    ├── app.py
+    └── templates/
+        └── index.html
+```
+
+## Models and Ensemble Architecture
+
+### Individual CNN Models
+
+Three CNN architectures are trained and evaluated independently:
+
+| Model | Architecture |
+|---|---|
+| DenseNet169 | Dense Convolutional Network |
+| InceptionV3 | Inception-based CNN |
+| Xception | Depthwise Separable CNN |
+
+Each trained model is saved in the `saved_models/` directory using the `.keras` format.
+
+### Fuzzy Rank-Based Ensemble
+
+The ensemble combines the predictions generated by the three CNN models through a fuzzy rank-based approach.
+
+The implementation includes the following main functions:
+
+- `generateRank1()` – Computes the first fuzzy ranking measure.
+- `generateRank2()` – Computes the second fuzzy ranking measure.
+- `doFusion()` – Combines the predictions of the three models and determines the final predicted class.
+
+This approach aims to improve classification performance by combining the outputs of multiple deep learning models.
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd YOUR_REPOSITORY
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install tensorflow flask flask-cors pillow numpy scikit-learn pandas
+```
+
+> **Note:** Python 3.11 or later is recommended. For reliable model loading, use compatible TensorFlow and Keras versions matching those used during model training.
+
+## Running the Application
+
+The Flask application provides a web interface and a REST API for making predictions.
+
+### 1. Start the Flask server
+
+From the project root directory, run:
+
+```bash
+python "web interface/app.py"
+```
+
+The application will be available at:
+
+```text
+http://127.0.0.1:5000/
+```
+
+### 2. Web Interface
+
+Open the URL in your browser to access the interface, upload a cervical cell image, and obtain the ensemble classification result.
+
+### 3. REST API
+
+The application exposes the following endpoint:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/predict` | Classifies an uploaded image using the CNN ensemble. |
+
+The endpoint expects a multipart form-data request containing an image under the field name `file`.
+
+**Example using cURL:**
+
+```bash
+curl -X POST \
+  -F "file=@/path/to/image.jpg" \
+  http://127.0.0.1:5000/predict
+```
+
+The API returns the classification result in JSON format.
+
+## Retraining and Experiments
+
+The `notebook.ipynb` notebook contains the complete experimental workflow:
+
+1. **Data Preparation:** Loading and preprocessing the SIPaKMeD dataset using `createFrame()`.
+2. **Model Development:** Building and training DenseNet169, InceptionV3, and Xception.
+3. **Model Evaluation:** Evaluating individual CNN performance using classification metrics.
+4. **Ensemble Implementation:** Applying the fuzzy ranking functions and combining model predictions.
+5. **Model Saving:** Saving the trained models in the `saved_models/` directory.
+
+To use newly trained models in the Flask application, replace the corresponding model files while keeping their expected filenames.
+
+
+
+## Author
+
+**Mustapha Dafa**
+
+Data Science Engineer | Machine Learning & Deep Learning
+
+[GitHub](https://github.com/YOUR_USERNAME)

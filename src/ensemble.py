@@ -1,7 +1,7 @@
 import numpy as np
 
 
-# Ensemble basé sur le rang flou :
+# Fuzzy rank-based ensemble :
 def getScore(model, test_imgs) :
   res = model.predict (test_imgs)
   return res

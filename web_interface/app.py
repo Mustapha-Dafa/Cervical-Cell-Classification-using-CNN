@@ -16,16 +16,21 @@ from src.ensemble import *
 app = Flask(__name__)
 CORS(app)
 
-# Charger le modèle entraîné
-model_dens = tf.keras.models.load_model('saved_models/densenet_model.h5')
-model_inception = tf.keras.models.load_model('saved_models/inception_model.h5')
-model_xception = tf.keras.models.load_model('saved_models/xception_model.h5')
+# Load the trained model
+model_dens = tf.keras.models.load_model('../saved_models/densenet169_best.keras')
+model_inception = tf.keras.models.load_model('../saved_models/inceptionv3_best.keras')
+model_xception = tf.keras.models.load_model('../saved_models/xception_best.keras')
 
 def lire_image(fichier) -> np.ndarray:
+
     image = Image.open(io.BytesIO(fichier))
-    image = image.resize((128, 128))  # Ajustez la taille en fonction de l'entrée de votre modèle
-    image = np.array(image).astype('float32') / 255.0
+    image = image.convert("RGB")
+    image = image.resize((128, 128))
+
+    image = np.array(image, dtype=np.float32)
+
     image = np.expand_dims(image, axis=0)
+
     return image
 
 @app.route('/')

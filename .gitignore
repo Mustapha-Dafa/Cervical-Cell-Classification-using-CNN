@@ -1,0 +1,7 @@
+Fichiers compilés Python :
+
+pycache/
+*.pyc
+*.pyo
+*.pyd
+*.vscode
