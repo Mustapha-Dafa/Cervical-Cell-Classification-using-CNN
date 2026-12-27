@@ -3,6 +3,7 @@
 
 A deep learning project for **cervical cell image classification** using three pre-trained Convolutional Neural Networks (CNNs): DenseNet169, InceptionV3, and Xception. The project combines their predictions through a **Fuzzy Rank-Based Ensemble** approach and provides a Flask web application for image classification.
 
+The system classifies cervical cell images into two categories: Normal or Benign and Abnormal. It focuses on identifying cellular characteristics in microscopic images and does not provide a medical diagnosis or determine whether a patient has cervical cancer.
 ## Technologies & Tools
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
