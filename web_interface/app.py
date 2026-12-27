@@ -16,10 +16,16 @@ from src.ensemble import *
 app = Flask(__name__)
 CORS(app)
 
+# Directory containing app.py
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Models directory
+MODELS_DIR = os.path.join(BASE_DIR, '..', 'saved_models')
+
 # Load the trained model
-model_dens = tf.keras.models.load_model('../saved_models/densenet169_best.keras')
-model_inception = tf.keras.models.load_model('../saved_models/inceptionv3_best.keras')
-model_xception = tf.keras.models.load_model('../saved_models/xception_best.keras')
+model_dens = tf.keras.models.load_model(os.path.join(MODELS_DIR, 'densenet169_best.keras'))
+model_inception = tf.keras.models.load_model(os.path.join(MODELS_DIR, 'inceptionv3_best.keras'))
+model_xception = tf.keras.models.load_model(os.path.join(MODELS_DIR, 'xception_best.keras'))
 
 def lire_image(fichier) -> np.ndarray:
 
@@ -46,8 +52,7 @@ def predict():
     res2 = model_inception.predict(image) 
     res3 = model_xception.predict(image)
     predictedClass = doFusion_single(res1,res2,res3,class_no=5)
-    resultat = "Cancéreux" if (predictedClass == 1 or predictedClass == 0) else "Non cancéreux"
-    #resultat = "Cancéreux" if (np.argmax(prediction) == 1 or np.argmax(prediction) == 0) else "Non cancéreux"
+    resultat = "Abnormal" if predictedClass in (0, 1) else "Normal or benign"
     return jsonify({"prediction": resultat})
 
 if __name__ == '__main__':

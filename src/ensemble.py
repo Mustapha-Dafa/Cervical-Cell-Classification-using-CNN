@@ -33,7 +33,8 @@ def doFusion(res1,res2,res3,label,class_no):
       scoreSum = np.array(scoreSum)
       
       fusedScore = (rankSum.T)*scoreSum
-      cls = np.argmin(rankSum)
+      cls = int(np.argmin(fusedScore))
+      
       if cls<class_no and label[i][cls]== 1:
           cnt += 1
       id.append(cls)
@@ -52,7 +53,7 @@ def doFusion_single(res1,res2,res3,class_no):
     scoreSum = np.array(scoreSum)
      
     fusedScore = (rankSum.T)*scoreSum
-    cls = int(np.argmin(rankSum))
+    cls = int(np.argmin(fusedScore))
     
     return cls
 

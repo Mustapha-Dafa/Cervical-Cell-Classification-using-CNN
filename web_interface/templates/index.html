@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cervical cancer detection</title>
+    <title>Cervical Cell Classification & Diagnostic Support</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -170,31 +170,31 @@
 </head>
 <body>
     <div class="container">
-        <h1>🔬 Cervical cancer detection</h1>
+        <h1>🔬 Cervical Cell Classification & Diagnostic Support</h1>
 
         <div class="upload-section">
-            <h3>📸 Sélectionner une image</h3>
-            <p style="color: #666; margin: 10px 0;">Choisissez une image pour l'analyse de détection de cancer cervical</p>
+            <h3>📸 Select an Image</h3>
+            <p style="color: #666; margin: 10px 0;">Select a microscopic image for cellular classification</p>
             <div class="file-input">
                 <input type="file" id="imageFile" accept="image/*">
             </div>
             <div id="imageStatus" class="image-selected" style="display: none;"></div>
             <div class="file-controls">
                 <button class="btn" onclick="analyzeImage(),scrollToBottom()" id="analyzeBtn" disabled>
-                    Analyser l'image
+                    Analyze Image
                 </button>
                 <button class="btn-danger" onclick="removeImage()" id="removeBtn" style="display: none;">
-                     Annuler la sélection
+                    Cancel
                 </button>
             </div>
         </div>
 
         <div class="preview" id="imagePreview">
-            <img id="previewImg" src="" alt="Aperçu de l'image">
+            <img id="previewImg" src="" alt="Image Preview">
         </div>
 
         <div class="loading" id="loading">
-            <p>🔄 Analyse en cours...</p>
+            <p>🔄 Classification in Progress...</p>
         </div>
 
         <div id="result"></div>
@@ -209,23 +209,26 @@
         const previewImg = document.getElementById('previewImg');
         const loading = document.getElementById('loading');
         const result = document.getElementById('result');
+
         function scrollToBottom() {
             window.scrollTo({
                 top: document.body.scrollHeight,
                 left: 0,
                 behavior: 'smooth'
-            });}
+            });
+        }
+
         fileInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
                 analyzeBtn.disabled = false;
                 removeBtn.style.display = 'inline-block';
                 
-                // Afficher le nom du fichier
-                imageStatus.textContent = `✅ Image sélectionnée: ${file.name}`;
+                // Display the selected file name
+                imageStatus.textContent = `✅ Selected image: ${file.name}`;
                 imageStatus.style.display = 'block';
                 
-                // Afficher l'aperçu
+                // Display the image preview
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     previewImg.src = e.target.result;
@@ -233,7 +236,7 @@
                 };
                 reader.readAsDataURL(file);
                 
-                // Effacer les résultats précédents
+                // Clear previous results
                 result.innerHTML = '';
             } else {
                 resetFileInput();
@@ -256,16 +259,16 @@
         async function analyzeImage() {
             const file = fileInput.files[0];
             if (!file) {
-                alert('Veuillez sélectionner une image');
+                alert('Please select an image.');
                 return;
             }
 
-            // Afficher le loading
+            // Display the loading indicator
             loading.style.display = 'block';
             analyzeBtn.disabled = true;
             result.innerHTML = '';
 
-            // Préparer les données
+            // Prepare the data
             const formData = new FormData();
             formData.append('file', file);
 
@@ -277,30 +280,30 @@
 
                 const data = await response.json();
                 
-                // Afficher le résultat
+                // Display the classification result
                 let resultClass = 'success';
                 let icon = '✅';
                 
-                if (data.prediction === 'Cancéreux') {
+                if (data.prediction === 'Abnormal') {
                     resultClass = 'warning';
                     icon = '⚠️';
                 }
 
                 let statusNote = '';
                 if (data.status === 'test_mode') {
-                    statusNote = '<br><small>(Résultat aléatoire - Mode test)</small>';
+                    statusNote = '<br><small>(Random result - Test Mode)</small>';
                 }
 
                 result.innerHTML = `
                     <div class="result ${resultClass}">
-                        ${icon} Résultat: ${data.prediction}${statusNote}
+                        ${icon} Result: ${data.prediction}${statusNote}
                     </div>
                 `;
 
             } catch (error) {
                 result.innerHTML = `
                     <div class="result error">
-                        ❌ Erreur lors de l'analyse: ${error.message}
+                        ❌ Classification Error: ${error.message}
                     </div>
                 `;
             } finally {
